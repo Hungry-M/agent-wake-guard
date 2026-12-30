@@ -30,7 +30,7 @@ During each poll:
 | `available` | True when the result is reliable. Use false while the client is unreadable or uncertain. |
 | `observed` | True after the adapter sees a running task at launch or evidence of work since `since`. A confirmed idle or closed client with no task evidence returns false. |
 | `busy` | Running plus queued task count. |
-| `attention` | Count of tasks waiting on approval, interrupted, or otherwise needing attention. |
+| `attention` | Count of unfinished tasks waiting on approval or other input. Completed, failed and interrupted turns are terminal. |
 | `revision` | An opaque string, 1–128 ASCII letters, digits, dots, underscores, colons or hyphens. Change it when lifecycle evidence changes. Keep it stable during quiet polls. |
 
 Counts are integers from 0 to 1,000,000. An unavailable source, a pending task or a task needing attention blocks completion. A timeout, crash or malformed response keeps the source unavailable for the rest of the run. Restart after fixing it. A temporarily unreadable but healthy adapter can return `available:false` and recover on a later poll.

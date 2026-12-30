@@ -4,7 +4,7 @@ import ctypes
 import os
 
 APP_NAME = "Agent Wake Guard"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 LANGUAGE_ENV = "AGENT_WAKE_GUARD_LANGUAGE"
 LANGUAGES = ("auto", "en", "zh-Hans")
 

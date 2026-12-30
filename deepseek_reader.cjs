@@ -42,8 +42,7 @@ function consume(text, state) {
       if (typeof row.time !== "number") throw new Error("DeepSeek event has no timestamp");
       state.fact = {
         at: row.time / 1000,
-        status: row.type === "turn/start" ? "running"
-          : data.reason?.kind === "completed" ? "completed" : "attention",
+        status: row.type === "turn/start" ? "running" : "completed",
         id: String(row.seq),
       };
     } else if (row.type === "agent/inbox/spliced"

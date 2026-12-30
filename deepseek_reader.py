@@ -50,11 +50,8 @@ def consume(output, state):
         row = json.loads(line)
         kind, event = row["type"], row.get("data") or {}
         if kind in {"turn/start", "turn/end"}:
-            if kind == "turn/start":
-                status = "running"
-            else:
-                reason = (event.get("reason") or {}).get("kind")
-                status = "completed" if reason == "completed" else "attention"
+            # An approval can keep a turn running. Any turn/end closes that turn.
+            status = "running" if kind == "turn/start" else "completed"
             state["fact"] = {"at": row["time"] / 1000, "status": status, "id": str(row["seq"])}
         elif kind == "agent/inbox/spliced" and event.get("target") in {"next-turn", "next-step"}:
             target, inbox = event["target"], state["inbox"]

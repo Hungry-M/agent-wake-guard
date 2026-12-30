@@ -60,7 +60,7 @@ def codex_event(line):
     message = row.get("payload", {})
     if row.get("type") != "event_msg":
         return None
-    status = {"task_started": "running", "task_complete": "completed", "turn_aborted": "attention"}
+    status = {"task_started": "running", "task_complete": "completed", "turn_aborted": "interrupted"}
     kind = message.get("type")
     if kind not in status:
         return None
@@ -187,13 +187,13 @@ class Codex:
         """, (int(minimum) - 2,)):
             if thread not in desktop_ids:
                 continue
-            phases = {"completed": "completed", "failed": "attention",
-                      "interrupted": "attention", "inProgress": "running"}
+            phases = {"completed": "completed", "failed": "failed",
+                      "interrupted": "interrupted", "inProgress": "running"}
             projection[thread] = Fact(timestamp(finished or started), phases[status], turn)
         for thread, fact in projection.items():
             logged = facts.get(thread)
             if (logged is None or (fact.id != logged.id and fact.at >= logged.at)
-                    or (fact.id == logged.id and (fact.status == "attention"
+                    or (fact.id == logged.id and (fact.status in {"failed", "interrupted"}
                                                  or logged.status == "running"))):
                 facts[thread] = fact
         # A partial write is a hold, even if the SQL projection currently reports idle.

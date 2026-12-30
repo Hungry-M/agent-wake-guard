@@ -2,9 +2,9 @@
 
 [简体中文](README.zh.md)
 
-Agent Wake Guard keeps a Windows 10 or 11 x64 PC awake while supported desktop agents run local tasks. It can lock the session when you close the lid, then sleep, hibernate, or shut down once tasks finish. Version 0.1.0 defaults to hibernation after 180 seconds of continuous idle.
+Agent Wake Guard keeps a Windows 10 or 11 x64 PC awake while supported desktop agents run local tasks. It can lock the session when you close the lid, then sleep, hibernate, or shut down once tasks finish. The default is hibernation after 180 seconds of continuous idle.
 
-| Client | Built-in support in 0.1.0 |
+| Client | Built-in support |
 | --- | --- |
 | Codex Desktop for Windows | Local desktop tasks and queue state |
 | DeepSeek Harness Desktop for Windows | Local desktop tasks and queue state |
@@ -17,7 +17,7 @@ Agent Wake Guard keeps a Windows 10 or 11 x64 PC awake while supported desktop a
 2. After the tray or status window reports the task state, you can close the lid. The Guard temporarily changes the lid action and restores the original plan when it exits. Optional device plugins may require UAC approval before the Guard is ready.
 3. Click the tray icon to open the status window and choose **After tasks finish**. Use **Stop**, run `--stop`, or launch the program a second time to cancel the running Guard.
 
-Use `--keep-awake-only` to check lid behavior without scheduling a power action. The Guard waits for a task to be observed at least once. Running, queued, unreadable or unresolved task state keeps the countdown from running. New work and keyboard or mouse activity reset it.
+Use `--keep-awake-only` to check lid behavior without scheduling a power action. The Guard waits for a task to be observed at least once. Running tasks, queued tasks, pending approvals and unreadable task state block the countdown. A failed or interrupted turn counts as finished. New work and keyboard or mouse activity reset the countdown.
 
 ## Language and settings
 
